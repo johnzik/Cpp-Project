@@ -208,14 +208,15 @@ class matrix {
          * @brief Operator (), returns a writable reference to the value at the coordinates. Variadic index.
          * @tparam index variadic argument for the coordinates of the value to be accesed
          */
-        T& operator() (size_t index); //Vic
+        template<typename... Indices>
+        T& operator()(Indices... indices);
 
         /**
          * @brief Operator (), returns a constant (non-writable) reference to the value at the coordinates. Variadic index.
          * @tparam index variadic argument for the coordinates of the value to be accesed.
          */
         template<typename... Indices>
-        const T& operator() (Indices... indices);
+        const T& operator()(Indices... indices) const;
 
 
         /**
