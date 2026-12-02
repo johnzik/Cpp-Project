@@ -28,14 +28,16 @@ const T& matrix<T>::operator()(Indices... indices) const {
     return values[flat_index];
 }
 
-// Explicit instantiations for 1D, 2D, and 3D indexing (size_t and int)
+// Explicit instantiations for 1D, 2D, 3D and 4D indexing (size_t and int)
 #define INSTANTIATE_DENSE_OP_CALL_CONST(T) \
     template const T& dense::matrix<T>::operator()<size_t>(size_t) const; \
     template const T& dense::matrix<T>::operator()<size_t, size_t>(size_t, size_t) const; \
     template const T& dense::matrix<T>::operator()<size_t, size_t, size_t>(size_t, size_t, size_t) const; \
+    template const T& dense::matrix<T>::operator()<size_t, size_t, size_t, size_t>(size_t, size_t, size_t, size_t) const; \
     template const T& dense::matrix<T>::operator()<int>(int) const; \
     template const T& dense::matrix<T>::operator()<int, int>(int, int) const; \
-    template const T& dense::matrix<T>::operator()<int, int, int>(int, int, int) const;
+    template const T& dense::matrix<T>::operator()<int, int, int>(int, int, int) const; \
+    template const T& dense::matrix<T>::operator()<int, int, int, int>(int, int, int, int) const;
 
 INSTANTIATE_DENSE_OP_CALL_CONST(float)
 INSTANTIATE_DENSE_OP_CALL_CONST(double)
