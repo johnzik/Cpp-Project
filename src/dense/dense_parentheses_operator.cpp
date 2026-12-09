@@ -37,7 +37,7 @@ T& matrix<T>::operator()(Indices... indices)
     template T& dense::matrix<T>::operator()<int>(int); \
     template T& dense::matrix<T>::operator()<int, int>(int, int); \
     template T& dense::matrix<T>::operator()<int, int, int>(int, int, int); \
-    template T& dense::matrix<T>::operator()<int, int, int, int>(int, int, int, int); 
+    template T& dense::matrix<T>::operator()<int, int, int, int>(int, int, int, int);
 
 INSTANTIATE_DENSE_OP_CALL(float)
 INSTANTIATE_DENSE_OP_CALL(double)
