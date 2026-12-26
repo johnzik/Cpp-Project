@@ -338,7 +338,16 @@ class matrix {
      */
     template<typename T>
     std::vector<T> operator*(const std::vector<T> x, const matrix<T>& A); // John
+
     template<typename T>
     std::vector<T> LU_solver (dense::matrix<T>& A,std::vector<T> b); // Thanasis
+
+    /**
+     * @brief   Performs a dense kronecker product of the two 2D matrices given
+     * @param A Left side matrix of the kron operation 
+     * @param B Right side matrix of the kron operation
+    */
+    template<typename T>
+    matrix<T> kron(const matrix<T>& A, const matrix<T>& B);
 }
 #endif

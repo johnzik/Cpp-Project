@@ -253,13 +253,23 @@ class matrix
           /**
           * @brief Gets values' data const
           */
-           const std::vector<T> get_values_data_const() const { return values; } // For reading Victor
+           const std::vector<T>& get_values_data_const() const { return values; } // For reading Victor
 
           /**
           * @brief Gets values' non const
           */
           std::vector<T>& get_values_data() { return values; } // For writing Victor           
           
+          /**
+           * @brief Gets col_idx const
+           */
+          const std::vector<MKL_INT>& get_col_idx_const() const { return col_idx; }
+
+          /**
+           * @brief Gets row_idx const
+           */
+          const std::vector<MKL_INT>& get_row_idx_const() const { return row_idx; }
+
           /**
           * @brief Function that transposes the matrix in 2D
           */
@@ -272,7 +282,6 @@ class matrix
            * @returns A sparse matrix object created with the handle constructor
            */
           static matrix sparse_readMM(const std::string& MMpath);
-
 };
 /**
  * @brief Operator *, multiplies a number by a sparse matrix
@@ -289,6 +298,14 @@ matrix<T> operator*(U x, const matrix<T>& A); // Victor
  */
 template<typename T>
 std::vector<T> operator*(const std::vector<T> x, const matrix<T>& A); // Victor
+
+/**
+* @brief   Performs a Sparse CSR Kronecker product of the two 2D sparse matrices given
+* @param A Left side sparse CSR matrix
+* @param B Right side sparse CSR matrix
+*/
+template<typename T>
+matrix<T> kron(const matrix<T>& A, const matrix<T>& B);
 }
 
 std::vector<double> FGMRES_dsolve(sparse::matrix<double> & A, std::vector<double> & b, std::vector<double> & x0, bool preconditioned, sparse::matrix<double> & M);
