@@ -1,7 +1,7 @@
-#include "../inc/dense.hpp"
+#include "../../inc/dense.hpp"
 
 namespace dense {
-    
+
 template<typename T>
 matrix<T> kron(const matrix<T>& A, const matrix<T>& B) {
     if (A.get_nod() != 2 || B.get_nod() != 2) {
